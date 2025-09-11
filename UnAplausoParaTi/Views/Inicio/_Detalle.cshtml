@@ -1,0 +1,73 @@
+﻿@model IEnumerable<UnAplausoParaTi.Models.RECONOCIMIENTOS>
+@{
+    ViewBag.Title = "_Detalle";
+    Layout = null;
+}
+<label>Medalla: @Model.First().MEDALLAS.DESCRIPCION</label>
+<hr />
+<table style="width:100%;text-align:center;font-size:13px;">
+    <tbody>
+        <tr>
+            <td>
+                <img width="120" src="~/Content/@Model.First().MEDALLAS.ICONO">
+            </td>
+        </tr>
+        <tr>
+            
+            <td style="padding-top:10px;">Otorgado A:</td>
+        </tr>
+        <tr>
+            <td style="font-weight:bold;">
+            @foreach ( var item in Model)
+            {
+                <label>
+                    @item.NOMBRE
+                </label> <br />
+            }
+          
+            
+            </td>
+        </tr>
+
+        <tr>
+            <td style="padding-top:10px;">Otorgado Por:</td>
+        </tr>
+        <tr>
+            <td style="font-weight:bold;">@Model.First().DADOPOR</td>
+        </tr>
+        <tr>
+            <td style="padding-top:10px;">Desde Empresa:</td>
+        </tr>
+        <tr>
+            <td style="font-weight:bold;">@Model.First().DADOEMPRESA</td>
+        </tr>
+        <tr>
+            <td style="padding-top:10px;">Desde Gerencia:</td>
+        </tr>
+        <tr>
+            <td style="font-weight:bold;">@Model.First().DADOGERENCIA</td>
+        </tr>
+        <tr>
+            <td style="padding-top:10px;">Desde Area:</td>
+        </tr>
+        <tr>
+            <td style="font-weight:bold;">@Model.First().DADOAREA</td>
+        </tr>
+        <tr>
+            <td style="padding-top:10px;">Comportamiento identificado:</td>
+        </tr>
+        <tr>
+            <td style="font-weight:bold;">@Model.First().COMENTARIO</td>
+        </tr>
+
+        <tr>
+            <td style="padding-top:10px;">Fecha:</td>
+        </tr>
+        <tr>
+            <td style="font-weight:bold;">@Model.First().DADOFECHA</td>
+        </tr>
+        <tr>
+            <td style="padding-top:10px;"><button onclick="$('#meddetalle').hide(); $('#dcontainer').fadeIn();" class="btn-success">Regresar</button></td>
+        </tr>
+    </tbody>
+</table>

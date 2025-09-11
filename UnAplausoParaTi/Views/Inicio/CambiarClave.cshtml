@@ -1,0 +1,80 @@
+﻿@{
+    ViewBag.Title = "Inicio";
+}    <link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+
+<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+
+<style>
+    .formfield {
+        padding: 10px;
+        border: 2px solid #16b0b8;
+        border-radius: 20px;
+        margin: 5px;
+        background-color: white;
+    }
+
+    .imgmed {
+        transition: 0.5s all;
+        margin: 10px;
+        cursor: pointer;
+        filter: grayscale(0.7);
+    }
+
+        .imgmed:hover {
+            transform: scale(1.2);
+            filter: grayscale(0);
+        }
+
+    .txtmed {
+        height: 45px;
+        border: 1px solid #e1e1e1;
+        padding: 5px;
+        font-size: 14px;
+        width: 100%;
+        max-width: 95%;
+        color: #626264;
+        border-radius: 10px;
+    }
+
+        .txtmed:focus {
+            outline: none;
+        }
+
+    .medactive {
+        transform: scale(1.2);
+        filter: grayscale(0);
+    }
+</style>
+<table style="width:100%;max-width:600px;margin:0 auto;text-align:center;margin-top:10px;"> 
+    <tbody>
+        <tr>
+            <td colspan="2" class="menuopcionsmall">
+                <a href="@Url.Action("Index")"><img src="~/Content/iramenu.png" width="150" /></a>
+            </td>
+        </tr> 
+    </tbody>
+</table>
+<div style="margin:0 auto;text-align:center;padding:0px 10px 0px 10px;max-width:400px;
+        background: linear-gradient(red,red,red);margin-top:20px;
+        padding: 50px;
+        background: linear-gradient(308deg, #004b66, #095a6d, #007b8c, #ae9f4a);">
+
+
+    @using (Html.BeginForm())
+    {
+
+        <h3 style="color:white;">CAMBIAR CONTRASEÑA</h3>
+        <input class="input" name="oldpassword" placeholder="Contraseña Actual" type="password" />
+        <input class="input" name="newpassword" placeholder="Nueva Contraseña" type="password" />
+        <input class="input" name="newpassword2" placeholder="Confirmar Contraseña" type="password" />
+        <button class="btn-success">Cambiar Contraseña</button>
+        if (ViewBag.Mensaje != "")
+        {
+            <div style="background:#16b0b8;color:white;margin-top:10px;text-align:center; padding:10px; ">
+                <label class="label is-red" style="font-size:14px;">
+                    @ViewBag.Mensaje
+                </label>
+            </div>
+        }
+    }
+</div> 

@@ -1,0 +1,366 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="GTIRECONOCIMIENTOModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2008" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <!--Errores durante la generación:
+advertencia 6002: La tabla o vista 'GTIRECONOCIMIENTO.GTIREC.JEFATURAS' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
+        <EntityType Name="JEFATURAS">
+          <Key>
+            <PropertyRef Name="JEFATURA" />
+            <PropertyRef Name="RESPONSABLE" />
+          </Key>
+          <Property Name="JEFATURA" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="RESPONSABLE" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="GERENCIA" Type="varchar" MaxLength="100" />
+          <Property Name="GERENTE" Type="varchar" MaxLength="20" />
+          <Property Name="RUC" Type="varchar" MaxLength="11" />
+        </EntityType>
+        <EntityType Name="MEDALLAS">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="numeric" Precision="18" Scale="0" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="MEDALLA" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="ICONO" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="DESCRIPCION" Type="varchar" MaxLength="100" />
+        </EntityType>
+        <EntityType Name="RECONOCIMIENTOS">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="numeric" Precision="18" Scale="0" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="DOCUMENTO" Type="varchar" MaxLength="20" />
+          <Property Name="NOMBRE" Type="varchar" MaxLength="200" />
+          <Property Name="GERENCIA" Type="varchar" MaxLength="200" />
+          <Property Name="AREA" Type="varchar" MaxLength="200" />
+          <Property Name="MEDALLA" Type="numeric" Precision="18" Scale="0" />
+          <Property Name="DADOPOR" Type="varchar" MaxLength="200" Nullable="false" />
+          <Property Name="DADOFECHA" Type="date" Nullable="false" />
+          <Property Name="EMPRESA" Type="varchar" MaxLength="200" Nullable="false" />
+          <Property Name="ADJUNTO" Type="varchar" MaxLength="200" />
+          <Property Name="COMENTARIO" Type="varchar" MaxLength="1000" />
+          <Property Name="DADODOC" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="DADOEMPRESA" Type="varchar" MaxLength="200" Nullable="false" />
+          <Property Name="DADOGERENCIA" Type="varchar" MaxLength="200" Nullable="false" />
+          <Property Name="DADOAREA" Type="varchar" MaxLength="200" Nullable="false" />
+          <Property Name="GRUPAL" Type="numeric" Precision="18" Scale="0" />
+          <Property Name="GRUPOID" Type="varchar" MaxLength="20" />
+        </EntityType>
+        <EntityType Name="USUARIOS">
+          <Key>
+            <PropertyRef Name="USUARIO" />
+          </Key>
+          <Property Name="USUARIO" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="PASSWORD" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="ULTIMASESION" Type="datetime" Nullable="false" />
+          <Property Name="CAMBIARCLAVE" Type="numeric" Precision="1" Scale="0" Nullable="false" />
+          <Property Name="PERFIL" Type="numeric" Precision="1" Scale="0" Nullable="false" />
+          <Property Name="CORREO" Type="varchar" MaxLength="100" />
+          <Property Name="SUPERIOR" Type="varchar" MaxLength="20" />
+          <Property Name="MANDO" Type="decimal" Precision="18" Scale="0" />
+        </EntityType>
+        <!--Errores durante la generación:
+advertencia 6002: La tabla o vista 'GTIRECONOCIMIENTO.GTIREC.LISTAEMPLEADOS' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
+        <EntityType Name="LISTAEMPLEADOS">
+          <Key>
+            <PropertyRef Name="EMPLEADO" />
+            <PropertyRef Name="RAZON_SOCIAL" />
+            <PropertyRef Name="APELIIDOS_Y_NOMBRES" />
+            <PropertyRef Name="DEPARTAMENTO" />
+            <PropertyRef Name="PUESTO" />
+            <PropertyRef Name="FECHA_NACIMIENTO" />
+          </Key>
+          <Property Name="EMPLEADO" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="RAZON_SOCIAL" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="RUC" Type="varchar" MaxLength="20" />
+          <Property Name="APELIIDOS_Y_NOMBRES" Type="varchar" MaxLength="70" Nullable="false" />
+          <Property Name="DOCUMENTO_IDENTIDAD" Type="varchar" MaxLength="20" />
+          <Property Name="GERENCIA" Type="varchar" MaxLength="39" />
+          <Property Name="DEPARTAMENTO" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="DESC_DEPARTAMENTO" Type="varchar" MaxLength="40" />
+          <Property Name="PUESTO" Type="varchar" MaxLength="8" Nullable="false" />
+          <Property Name="DESC_PUESTO" Type="varchar" MaxLength="40" />
+          <Property Name="DETALLE_DIR_POSTAL" Type="int" />
+          <Property Name="DIRECCION_POSTAL" Type="varchar" MaxLength="2509" />
+          <Property Name="TELEFONO1" Type="varchar" MaxLength="20" />
+          <Property Name="TELEFONO2" Type="varchar" MaxLength="20" />
+          <Property Name="TELEFONO3" Type="varchar" MaxLength="20" />
+          <Property Name="FECHA_NACIMIENTO" Type="datetime" Nullable="false" />
+          <Property Name="EDAD" Type="int" />
+        </EntityType>
+        <Association Name="FK_MEDALLA">
+          <End Role="MEDALLAS" Type="Self.MEDALLAS" Multiplicity="0..1" />
+          <End Role="RECONOCIMIENTOS" Type="Self.RECONOCIMIENTOS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MEDALLAS">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="RECONOCIMIENTOS">
+              <PropertyRef Name="MEDALLA" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="GTIRECONOCIMIENTOModelStoreContainer">
+          <EntitySet Name="MEDALLAS" EntityType="Self.MEDALLAS" Schema="GTIREC" store:Type="Tables" />
+          <EntitySet Name="RECONOCIMIENTOS" EntityType="Self.RECONOCIMIENTOS" Schema="GTIREC" store:Type="Tables" />
+          <EntitySet Name="USUARIOS" EntityType="Self.USUARIOS" Schema="GTIREC" store:Type="Tables" />
+          <EntitySet Name="JEFATURAS" EntityType="Self.JEFATURAS" store:Type="Tables" store:Schema="GTIREC">
+            <DefiningQuery>SELECT 
+[JEFATURAS].[JEFATURA] AS [JEFATURA], 
+[JEFATURAS].[RESPONSABLE] AS [RESPONSABLE], 
+[JEFATURAS].[GERENCIA] AS [GERENCIA], 
+[JEFATURAS].[GERENTE] AS [GERENTE], 
+[JEFATURAS].[RUC] AS [RUC]
+FROM [GTIREC].[JEFATURAS] AS [JEFATURAS]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="LISTAEMPLEADOS" EntityType="Self.LISTAEMPLEADOS" store:Type="Views" store:Schema="GTIREC">
+            <DefiningQuery>SELECT 
+[LISTAEMPLEADOS].[EMPLEADO] AS [EMPLEADO], 
+[LISTAEMPLEADOS].[RAZON_SOCIAL] AS [RAZON_SOCIAL], 
+[LISTAEMPLEADOS].[RUC] AS [RUC], 
+[LISTAEMPLEADOS].[APELIIDOS_Y_NOMBRES] AS [APELIIDOS_Y_NOMBRES], 
+[LISTAEMPLEADOS].[DOCUMENTO_IDENTIDAD] AS [DOCUMENTO_IDENTIDAD], 
+[LISTAEMPLEADOS].[GERENCIA] AS [GERENCIA], 
+[LISTAEMPLEADOS].[DEPARTAMENTO] AS [DEPARTAMENTO], 
+[LISTAEMPLEADOS].[DESC_DEPARTAMENTO] AS [DESC_DEPARTAMENTO], 
+[LISTAEMPLEADOS].[PUESTO] AS [PUESTO], 
+[LISTAEMPLEADOS].[DESC_PUESTO] AS [DESC_PUESTO], 
+[LISTAEMPLEADOS].[DETALLE_DIR_POSTAL] AS [DETALLE_DIR_POSTAL], 
+[LISTAEMPLEADOS].[DIRECCION_POSTAL] AS [DIRECCION_POSTAL], 
+[LISTAEMPLEADOS].[TELEFONO1] AS [TELEFONO1], 
+[LISTAEMPLEADOS].[TELEFONO2] AS [TELEFONO2], 
+[LISTAEMPLEADOS].[TELEFONO3] AS [TELEFONO3], 
+[LISTAEMPLEADOS].[FECHA_NACIMIENTO] AS [FECHA_NACIMIENTO], 
+[LISTAEMPLEADOS].[EDAD] AS [EDAD]
+FROM [GTIREC].[LISTAEMPLEADOS] AS [LISTAEMPLEADOS]</DefiningQuery>
+          </EntitySet>
+          <AssociationSet Name="FK_MEDALLA" Association="Self.FK_MEDALLA">
+            <End Role="MEDALLAS" EntitySet="MEDALLAS" />
+            <End Role="RECONOCIMIENTOS" EntitySet="RECONOCIMIENTOS" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="GTIRECONOCIMIENTOModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="MEDALLAS">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Decimal" Precision="18" Scale="0" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="MEDALLA" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="ICONO" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="DESCRIPCION" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="RECONOCIMIENTOS" Relationship="GTIRECONOCIMIENTOModel.FK_MEDALLA" FromRole="MEDALLAS" ToRole="RECONOCIMIENTOS" />
+        </EntityType>
+        <EntityType Name="USUARIOS">
+          <Key>
+            <PropertyRef Name="USUARIO" />
+          </Key>
+          <Property Name="USUARIO" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="PASSWORD" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="ULTIMASESION" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="CAMBIARCLAVE" Type="Decimal" Precision="1" Scale="0" Nullable="false" />
+          <Property Name="PERFIL" Type="Decimal" Precision="1" Scale="0" Nullable="false" />
+          <Property Name="CORREO" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="SUPERIOR" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="MANDO" Type="Decimal" Precision="18" Scale="0" />
+        </EntityType>
+        <EntityType Name="JEFATURAS">
+          <Key>
+            <PropertyRef Name="JEFATURA" />
+            <PropertyRef Name="RESPONSABLE" />
+          </Key>
+          <Property Name="JEFATURA" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="RESPONSABLE" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="GERENCIA" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="GERENTE" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="RUC" Type="String" MaxLength="11" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="LISTAEMPLEADOS">
+          <Key>
+            <PropertyRef Name="EMPLEADO" />
+            <PropertyRef Name="RAZON_SOCIAL" />
+            <PropertyRef Name="APELIIDOS_Y_NOMBRES" />
+            <PropertyRef Name="DEPARTAMENTO" />
+            <PropertyRef Name="PUESTO" />
+            <PropertyRef Name="FECHA_NACIMIENTO" />
+          </Key>
+          <Property Name="EMPLEADO" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="RAZON_SOCIAL" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="RUC" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="APELIIDOS_Y_NOMBRES" Type="String" MaxLength="70" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="DOCUMENTO_IDENTIDAD" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="GERENCIA" Type="String" MaxLength="39" FixedLength="false" Unicode="false" />
+          <Property Name="DEPARTAMENTO" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="DESC_DEPARTAMENTO" Type="String" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Name="PUESTO" Type="String" MaxLength="8" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="DESC_PUESTO" Type="String" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Name="DETALLE_DIR_POSTAL" Type="Int32" />
+          <Property Name="DIRECCION_POSTAL" Type="String" MaxLength="2509" FixedLength="false" Unicode="false" />
+          <Property Name="TELEFONO1" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="TELEFONO2" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="TELEFONO3" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="FECHA_NACIMIENTO" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="EDAD" Type="Int32" />
+        </EntityType>
+        <EntityContainer Name="GTIRECONOCIMIENTOEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="MEDALLAS" EntityType="Self.MEDALLAS" />
+          <EntitySet Name="USUARIOS" EntityType="Self.USUARIOS" />
+          <EntitySet Name="JEFATURAS" EntityType="Self.JEFATURAS" />
+          <EntitySet Name="LISTAEMPLEADOS" EntityType="Self.LISTAEMPLEADOS" />
+          <EntitySet Name="RECONOCIMIENTOS" EntityType="GTIRECONOCIMIENTOModel.RECONOCIMIENTOS" />
+          <AssociationSet Name="FK_MEDALLA" Association="GTIRECONOCIMIENTOModel.FK_MEDALLA">
+            <End Role="MEDALLAS" EntitySet="MEDALLAS" />
+            <End Role="RECONOCIMIENTOS" EntitySet="RECONOCIMIENTOS" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="RECONOCIMIENTOS">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Decimal" Nullable="false" Precision="18" Scale="0" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DOCUMENTO" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="NOMBRE" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="GERENCIA" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="AREA" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="MEDALLA" Type="Decimal" Precision="18" Scale="0" />
+          <Property Name="DADOPOR" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="DADOFECHA" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="EMPRESA" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="ADJUNTO" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="COMENTARIO" Type="String" MaxLength="1000" FixedLength="false" Unicode="false" />
+          <Property Name="DADODOC" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="DADOEMPRESA" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="DADOGERENCIA" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="DADOAREA" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="GRUPAL" Type="Decimal" Precision="18" Scale="0" />
+          <Property Name="GRUPOID" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="MEDALLAS" Relationship="GTIRECONOCIMIENTOModel.FK_MEDALLA" FromRole="RECONOCIMIENTOS" ToRole="MEDALLAS" />
+        </EntityType>
+        <Association Name="FK_MEDALLA">
+          <End Type="GTIRECONOCIMIENTOModel.MEDALLAS" Role="MEDALLAS" Multiplicity="0..1" />
+          <End Type="GTIRECONOCIMIENTOModel.RECONOCIMIENTOS" Role="RECONOCIMIENTOS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MEDALLAS">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="RECONOCIMIENTOS">
+              <PropertyRef Name="MEDALLA" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="GTIRECONOCIMIENTOModelStoreContainer" CdmEntityContainer="GTIRECONOCIMIENTOEntities">
+          <EntitySetMapping Name="MEDALLAS">
+            <EntityTypeMapping TypeName="GTIRECONOCIMIENTOModel.MEDALLAS">
+              <MappingFragment StoreEntitySet="MEDALLAS">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="MEDALLA" ColumnName="MEDALLA" />
+                <ScalarProperty Name="ICONO" ColumnName="ICONO" />
+                <ScalarProperty Name="DESCRIPCION" ColumnName="DESCRIPCION" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="USUARIOS">
+            <EntityTypeMapping TypeName="GTIRECONOCIMIENTOModel.USUARIOS">
+              <MappingFragment StoreEntitySet="USUARIOS">
+                <ScalarProperty Name="USUARIO" ColumnName="USUARIO" />
+                <ScalarProperty Name="PASSWORD" ColumnName="PASSWORD" />
+                <ScalarProperty Name="ULTIMASESION" ColumnName="ULTIMASESION" />
+                <ScalarProperty Name="CAMBIARCLAVE" ColumnName="CAMBIARCLAVE" />
+                <ScalarProperty Name="PERFIL" ColumnName="PERFIL" />
+                <ScalarProperty Name="CORREO" ColumnName="CORREO" />
+                <ScalarProperty Name="SUPERIOR" ColumnName="SUPERIOR" />
+                <ScalarProperty Name="MANDO" ColumnName="MANDO" />
+                </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="JEFATURAS">
+            <EntityTypeMapping TypeName="GTIRECONOCIMIENTOModel.JEFATURAS">
+              <MappingFragment StoreEntitySet="JEFATURAS">
+                <ScalarProperty Name="JEFATURA" ColumnName="JEFATURA" />
+                <ScalarProperty Name="RESPONSABLE" ColumnName="RESPONSABLE" />
+                <ScalarProperty Name="GERENCIA" ColumnName="GERENCIA" />
+                <ScalarProperty Name="GERENTE" ColumnName="GERENTE" />
+                <ScalarProperty Name="RUC" ColumnName="RUC" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="LISTAEMPLEADOS">
+            <EntityTypeMapping TypeName="GTIRECONOCIMIENTOModel.LISTAEMPLEADOS">
+              <MappingFragment StoreEntitySet="LISTAEMPLEADOS">
+                <ScalarProperty Name="EMPLEADO" ColumnName="EMPLEADO" />
+                <ScalarProperty Name="RAZON_SOCIAL" ColumnName="RAZON_SOCIAL" />
+                <ScalarProperty Name="RUC" ColumnName="RUC" />
+                <ScalarProperty Name="APELIIDOS_Y_NOMBRES" ColumnName="APELIIDOS_Y_NOMBRES" />
+                <ScalarProperty Name="DOCUMENTO_IDENTIDAD" ColumnName="DOCUMENTO_IDENTIDAD" />
+                <ScalarProperty Name="GERENCIA" ColumnName="GERENCIA" />
+                <ScalarProperty Name="DEPARTAMENTO" ColumnName="DEPARTAMENTO" />
+                <ScalarProperty Name="DESC_DEPARTAMENTO" ColumnName="DESC_DEPARTAMENTO" />
+                <ScalarProperty Name="PUESTO" ColumnName="PUESTO" />
+                <ScalarProperty Name="DESC_PUESTO" ColumnName="DESC_PUESTO" />
+                <ScalarProperty Name="DETALLE_DIR_POSTAL" ColumnName="DETALLE_DIR_POSTAL" />
+                <ScalarProperty Name="DIRECCION_POSTAL" ColumnName="DIRECCION_POSTAL" />
+                <ScalarProperty Name="TELEFONO1" ColumnName="TELEFONO1" />
+                <ScalarProperty Name="TELEFONO2" ColumnName="TELEFONO2" />
+                <ScalarProperty Name="TELEFONO3" ColumnName="TELEFONO3" />
+                <ScalarProperty Name="FECHA_NACIMIENTO" ColumnName="FECHA_NACIMIENTO" />
+                <ScalarProperty Name="EDAD" ColumnName="EDAD" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="RECONOCIMIENTOS">
+            <EntityTypeMapping TypeName="GTIRECONOCIMIENTOModel.RECONOCIMIENTOS">
+              <MappingFragment StoreEntitySet="RECONOCIMIENTOS">
+                <ScalarProperty Name="GRUPOID" ColumnName="GRUPOID" />
+                <ScalarProperty Name="GRUPAL" ColumnName="GRUPAL" />
+                <ScalarProperty Name="DADOAREA" ColumnName="DADOAREA" />
+                <ScalarProperty Name="DADOGERENCIA" ColumnName="DADOGERENCIA" />
+                <ScalarProperty Name="DADOEMPRESA" ColumnName="DADOEMPRESA" />
+                <ScalarProperty Name="DADODOC" ColumnName="DADODOC" />
+                <ScalarProperty Name="COMENTARIO" ColumnName="COMENTARIO" />
+                <ScalarProperty Name="ADJUNTO" ColumnName="ADJUNTO" />
+                <ScalarProperty Name="EMPRESA" ColumnName="EMPRESA" />
+                <ScalarProperty Name="DADOFECHA" ColumnName="DADOFECHA" />
+                <ScalarProperty Name="DADOPOR" ColumnName="DADOPOR" />
+                <ScalarProperty Name="MEDALLA" ColumnName="MEDALLA" />
+                <ScalarProperty Name="AREA" ColumnName="AREA" />
+                <ScalarProperty Name="GERENCIA" ColumnName="GERENCIA" />
+                <ScalarProperty Name="NOMBRE" ColumnName="NOMBRE" />
+                <ScalarProperty Name="DOCUMENTO" ColumnName="DOCUMENTO" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="true" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Ninguno" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

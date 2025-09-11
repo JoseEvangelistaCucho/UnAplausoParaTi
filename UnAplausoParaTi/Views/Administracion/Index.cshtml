@@ -1,0 +1,630 @@
+﻿@model IEnumerable<UnAplausoParaTi.Models.RECONOCIMIENTOS>
+
+
+@{
+    ViewBag.Title = "Informes";
+    IEnumerable<UnAplausoParaTi.Models.ETDS_NOMINADOS> lo = ViewBag.R_NOMINADOS;
+    IEnumerable<UnAplausoParaTi.Models.ETDS_NOMINADOS> lo2 = ViewBag.R_NOMINAS;
+    IEnumerable<UnAplausoParaTi.Models.ETDS_CATEGORIAS> lo3 = ViewBag.R_CATEGORIAS;
+    IEnumerable<UnAplausoParaTi.Models.ETDS_NOMINADOSX> lo4 = ViewBag.R_NOMINADOSX;
+    IEnumerable<UnAplausoParaTi.Models.RECONOCIMIENTOS> lo5 = ViewBag.R_MEDALLAS;
+
+    String[] color = new String[10];
+    color[0] = "#ffc107";
+    color[1] = "#8bc34a";
+    color[2] = "#009688";
+    color[3] = "#196fb3";
+    color[4] = "#196fb3";
+    color[5] = "#196fb3";
+    color[6] = "#196fb3";
+    color[7] = "#196fb3";
+    color[8] = "#196fb3";
+    color[9] = "#196fb3";
+    int colornum = 0;
+    int maxmedallas = lo3.Max(i => i.cantidad) + 1;
+}
+<style>
+    #dcontainer {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .dtable {
+        width: 100%;
+        border-spacing: 0px;
+        font-size: 14px;
+    }
+
+        .dtable th {
+            color: white;
+            text-align: center;
+            padding: 5px;
+        }
+
+        .dtable td {
+            padding: 5px;
+            text-align: center;
+            background: white;
+            border-bottom: 1px solid #d8d8d8;
+        }
+
+    #meddetalle {
+        width: 100%;
+        max-width: 350px;
+        margin: 0 auto;
+        background: white;
+        padding: 20px;
+        box-shadow: 0px 0px 5px 1px #c1c1c1;
+    }
+</style>
+<script src="~/Scripts/jquery-table2excel.js"></script>
+<div style="margin:0 auto;text-align:center;padding:0px 10px 0px 10px">
+
+    <table style="width:100%;max-width:600px;margin:0 auto;text-align:center;">
+        <colgroup>
+            <col style="width:20%" />
+            <col style="width:75%" />
+            <col style="width:5%" />
+        </colgroup>
+        <tbody>
+            <tr>
+                <td colspan="2" class="menuopcionsmall">
+                    <a href="@Url.Action("Index","Inicio")"><img src="~/Content/iramenu.png" width="100" /></a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<div style="margin:0 auto;text-align:center;padding:0px 10px 0px 10px;max-width:600px;">
+     
+    <div style="width:100%;    background-color: white;">
+        <div class="opcionre" style="background-color:#008291;color:white">Categoría más nominada</div>
+        @foreach (var item in lo3)
+        {
+            <table style="margin:0 auto;width:80%;">
+                <colgroup>
+                    <col style="width:10%;font-size:11px;text-align:right;" />
+                    <col style="width:80%;" />
+                </colgroup>
+                <tr>
+                    <td style="vertical-align:top;">
+                        <img width="50" src="~/Content/@(item.icono)" />
+                    </td>
+                    <td style="vertical-align:top; overflow:hidden;">
+                        <div id="columnchart_values_@(item.nombre.Replace(" ","_").Replace("Ñ","N"))" style="width: 100%;
+    height: 65px;   margin: 0 auto; "></div>
+                    </td>
+                </tr>
+            </table>
+        }
+        @foreach (var item in lo3)
+        {
+            <div style="display:none;">
+                <table id="tab_categorias_@(item.nombre.Replace(" ","_").Replace("Ñ","N"))">
+                    <thead>
+                        <tr><th>Categoría</th><th>N° Medallas</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>@item.nombre</td><td>@item.cantidad</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+    <hr />
+    <div style="width:100%;    background-color: white;">
+        <div class="opcionre" style="background-color:#008291;color:white">Quiénes son los más nominados</div>
+       
+        <div id="barchart_values" style="width: 100%;   overflow:hidden;  margin: 0 auto;height:330px; "></div>
+        <hr />
+        <div id="barchart_valuesG" style="width: 100%;  overflow:hidden;   margin: 0 auto; "></div>
+        <hr />
+        <div id="barchart_valuesJ" style="width: 100%;  overflow:hidden;   margin: 0 auto; "></div>
+        <hr />
+        <div id="barchart_valuesE" style="width: 100%;  overflow:hidden;   margin: 0 auto; "></div>
+        <div style="display:none;">
+            <table id="tab_nominados">
+                <thead>
+                    <tr><th>Nombre</th><th>N° Medallas</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in lo)
+                    {
+                        <tr><td>@item.nombre</td><td>@item.cantidad</td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div style="display:none;">
+            <table id="tab_nominadosG">
+                <thead>
+                    <tr><th>Nombre</th><th>N° Medallas</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in lo4.Where(i => i.mando == 3).Take(10))
+                    {
+                        <tr><td>@item.nombre</td><td>@item.cantidad</td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div style="display:none;">
+            <table id="tab_nominadosJ">
+                <thead>
+                    <tr><th>Nombre</th><th>N° Medallas</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in lo4.Where(i => i.mando == 2).Take(10))
+                    {
+                        <tr><td>@item.nombre</td><td>@item.cantidad</td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div style="display:none;">
+            <table id="tab_nominadosE">
+                <thead>
+                    <tr><th>Nombre</th><th>N° Medallas</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in lo4.Where(i => i.mando == 1).Take(10))
+                    {
+                        <tr><td>@item.nombre</td><td>@item.cantidad</td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <hr />
+    <div style="width:100%;">
+        <div class="opcionre" style="background-color:#008291;color:white">Quiénes son los que brindan mayor reconocimiento</div>
+        <div id="barchart_values2" style="width: 100%;     margin: 0 auto; "></div>
+        <div style="display:none;">
+            <table id="tab_nominas">
+                <thead>
+                    <tr><th>Nombre</th><th>N° Medallas</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in lo2)
+                    {
+                        <tr><td>@item.nombre</td><td>@item.cantidad</td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <hr style="margin-top: 0;" />
+        <div style="width:100%;text-align:center;">
+            <button class="btn-success" onclick="exportar1();" type="button">Descargar todos los reconocimientos</button>
+        </div>
+    </div>
+</div>
+
+<table id="downloadmedallas" style="display:none">
+    <thead>
+        <tr>
+            <th>Fecha</th>
+            <th>Medalla</th>
+            <th>Nomidado</th>
+            <th>Empresa</th>
+            <th>Gerencia</th>
+            <th>Area</th>
+            <th>Otorgado Por</th>
+            <th>Desde Empresa</th>
+            <th>Desde Gerencia</th>
+            <th>Desde Area</th>
+            <th>Comentarios</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in lo5)
+        {
+            <tr>
+                <td>@item.DADOFECHA.ToShortDateString()</td>
+                <td>@item.MEDALLAS.DESCRIPCION</td>
+                <th>@item.NOMBRE</th>
+                <td>@item.EMPRESA</td>
+                <td>@item.GERENCIA</td>
+                <td>@item.AREA</td>
+                <td>@item.DADOPOR</td>
+                <td>@item.DADOEMPRESA</td>
+                <td>@item.DADOGERENCIA</td>
+                <td>@item.DADOAREA</td>
+                <td>@item.COMENTARIO</td>
+            </tr>
+        }
+    </tbody>
+</table>
+<script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+<script type="text/javascript">
+    google.charts.load("current", { packages: ['corechart'] });
+
+    google.charts.setOnLoadCallback(drawChart2);
+    google.charts.setOnLoadCallback(drawChart2_1);
+    google.charts.setOnLoadCallback(drawChart2_2);
+    google.charts.setOnLoadCallback(drawChart2_3);
+    google.charts.setOnLoadCallback(drawChart3);
+
+    function drawChart2() {
+        var tabla = document.getElementById("tab_nominados");
+        var nc = tabla.rows.length - 1;
+        var data = new google.visualization.DataTable();
+        data.addColumn('string', 'Nombre');
+        data.addColumn('number', 'Medallas');
+        data.addColumn({ type: 'string', role: 'annotation' });
+        data.addColumn({ type: 'string', role: 'style' });
+
+        var color = [];
+        color[0] = "#ffc107";
+        color[1] = "#8bc34a";
+        color[2] = "#009688";
+        color[3] = "#196fb3";
+        color[4] = "#196fb3";
+        color[5] = "#196fb3";
+        color[6] = "#196fb3";
+        color[7] = "#196fb3";
+        color[8] = "#196fb3";
+        color[9] = "#196fb3";
+        for (var i = 1; i <= nc; i++) {
+            var cell = tabla.rows[i].cells;
+            var tf = cell[0].innerHTML;
+            var val = cell[1].innerHTML;
+            data.addRows([[tf, Number(val), val, color[i - 1]]]);
+        }
+        var view = new google.visualization.DataView(data);
+        view.setColumns([0, 1,
+            {
+                calc: "stringify",
+                sourceColumn: 1,
+                type: "string",
+                role: "annotation"
+            }, 3]);
+
+        var options = {
+            title: 'General Top 10',
+            vAxis: {
+                textStyle: {
+                    fontSize: 9 // or the number you want
+                }
+
+            }, chartArea: {
+                left: "20%",
+                top: "5%",
+                width: "70%"
+            },
+            width: "100%",
+            height: 400,
+            bar: { groupWidth: "90%" },
+            legend: { position: "none" },
+        };
+        var chart = new google.visualization.BarChart(document.getElementById("barchart_values"));
+        chart.draw(view, options);
+    }
+    function drawChart2_1() {
+        var tabla = document.getElementById("tab_nominadosG");
+        var nc = tabla.rows.length - 1;
+        var data = new google.visualization.DataTable();
+        data.addColumn('string', 'Nombre');
+        data.addColumn('number', 'Medallas');
+        data.addColumn({ type: 'string', role: 'annotation' });
+        data.addColumn({ type: 'string', role: 'style' });
+
+        var color = [];
+        color[0] = "#ffc107";
+        color[1] = "#8bc34a";
+        color[2] = "#009688";
+        color[3] = "#196fb3";
+        color[4] = "#196fb3";
+        color[5] = "#196fb3";
+        color[6] = "#196fb3";
+        color[7] = "#196fb3";
+        color[8] = "#196fb3";
+        color[9] = "#196fb3";
+        for (var i = 1; i <= nc; i++) {
+            var cell = tabla.rows[i].cells;
+            var tf = cell[0].innerHTML;
+            var val = cell[1].innerHTML;
+            data.addRows([[tf, Number(val), val, color[i - 1]]]);
+        }
+        var view = new google.visualization.DataView(data);
+        view.setColumns([0, 1,
+            {
+                calc: "stringify",
+                sourceColumn: 1,
+                type: "string",
+                role: "annotation"
+            }, 3]);
+
+        var options = {
+            title: 'Gerencia',
+            vAxis: {
+                textStyle: {
+                    fontSize: 9 // or the number you want
+                }
+
+            }, chartArea: {
+                left: "20%",
+                top: "15%",
+                width: "70%"
+            },
+            width: "100%",
+            height: 200,
+            bar: { groupWidth: "90%" },
+            legend: { position: "none" },
+        };
+        var chart = new google.visualization.BarChart(document.getElementById("barchart_valuesG"));
+        chart.draw(view, options);
+    }
+    function drawChart2_2() {
+        var tabla = document.getElementById("tab_nominadosJ");
+        var nc = tabla.rows.length - 1;
+        var data = new google.visualization.DataTable();
+        data.addColumn('string', 'Nombre');
+        data.addColumn('number', 'Medallas');
+        data.addColumn({ type: 'string', role: 'annotation' });
+        data.addColumn({ type: 'string', role: 'style' });
+
+        var color = [];
+        color[0] = "#ffc107";
+        color[1] = "#8bc34a";
+        color[2] = "#009688";
+        color[3] = "#196fb3";
+        color[4] = "#196fb3";
+        color[5] = "#196fb3";
+        color[6] = "#196fb3";
+        color[7] = "#196fb3";
+        color[8] = "#196fb3";
+        color[9] = "#196fb3";
+        for (var i = 1; i <= nc; i++) {
+            var cell = tabla.rows[i].cells;
+            var tf = cell[0].innerHTML;
+            var val = cell[1].innerHTML;
+            data.addRows([[tf, Number(val), val, color[i - 1]]]);
+        }
+        var view = new google.visualization.DataView(data);
+        view.setColumns([0, 1,
+            {
+                calc: "stringify",
+                sourceColumn: 1,
+                type: "string",
+                role: "annotation"
+            }, 3]);
+
+        var options = {
+            title: 'Mando Medios',
+            vAxis: {
+                textStyle: {
+                    fontSize: 9 // or the number you want
+                }
+
+            }, chartArea: {
+                left: "20%",
+                top: "15%",
+                width: "70%"
+            },
+            width: "100%",
+            height: 300,
+            bar: { groupWidth: "90%" },
+            legend: { position: "none" },
+        };
+        var chart = new google.visualization.BarChart(document.getElementById("barchart_valuesJ"));
+        chart.draw(view, options);
+    }
+    function drawChart2_3() {
+        var tabla = document.getElementById("tab_nominadosE");
+        var nc = tabla.rows.length - 1;
+        var data = new google.visualization.DataTable();
+        data.addColumn('string', 'Nombre');
+        data.addColumn('number', 'Medallas');
+        data.addColumn({ type: 'string', role: 'annotation' });
+        data.addColumn({ type: 'string', role: 'style' });
+
+        var color = [];
+        color[0] = "#ffc107";
+        color[1] = "#8bc34a";
+        color[2] = "#009688";
+        color[3] = "#196fb3";
+        color[4] = "#196fb3";
+        color[5] = "#196fb3";
+        color[6] = "#196fb3";
+        color[7] = "#196fb3";
+        color[8] = "#196fb3";
+        color[9] = "#196fb3";
+        for (var i = 1; i <= nc; i++) {
+            var cell = tabla.rows[i].cells;
+            var tf = cell[0].innerHTML;
+            var val = cell[1].innerHTML;
+            data.addRows([[tf, Number(val), val, color[i - 1]]]);
+        }
+        var view = new google.visualization.DataView(data);
+        view.setColumns([0, 1,
+            {
+                calc: "stringify",
+                sourceColumn: 1,
+                type: "string",
+                role: "annotation"
+            }, 3]);
+
+        var options = {
+            title: 'Colaboradores',
+            vAxis: {
+                textStyle: {
+                    fontSize: 9 // or the number you want
+                }
+
+            }, chartArea: {
+                left: "20%",
+                top: "15%",
+                width: "70%"
+            },
+            width: "100%",
+            height: 400,
+            bar: { groupWidth: "90%" },
+            legend: { position: "none" },
+        };
+        var chart = new google.visualization.BarChart(document.getElementById("barchart_valuesE"));
+        chart.draw(view, options);
+    }
+    function drawChart3() {
+        var tabla = document.getElementById("tab_nominas");
+        var nc = tabla.rows.length - 1;
+        var data = new google.visualization.DataTable();
+        data.addColumn('string', 'Nombre');
+        data.addColumn('number', 'Medallas');
+        data.addColumn({ type: 'string', role: 'annotation' });
+        data.addColumn({ type: 'string', role: 'style' });
+        var color = [];
+        color[0] = "#ffc107";
+        color[1] = "#8bc34a";
+        color[2] = "#009688";
+        color[3] = "#196fb3";
+        color[4] = "#196fb3";
+        color[5] = "#196fb3";
+        color[6] = "#196fb3";
+        color[7] = "#196fb3";
+        color[8] = "#196fb3";
+        color[9] = "#196fb3";
+        for (var i = 1; i <= nc; i++) {
+            var cell = tabla.rows[i].cells;
+            var tf = cell[0].innerHTML;
+            var val = cell[1].innerHTML;
+            data.addRows([[tf, Number(val), val, color[i - 1]]]);
+        }
+        var view = new google.visualization.DataView(data);
+        view.setColumns([0, 1,
+            {
+                calc: "stringify",
+                sourceColumn: 1,
+                type: "string",
+                role: "annotation"
+            }, 3]);
+
+        var options = {
+            vAxis: {
+                textStyle: {
+                    fontSize: 9 // or the number you want
+                }
+            }, chartArea: {
+                left: "20%",
+                top: "5%",
+                width: "70%"
+            },
+            width: "100%",
+            height: 400,
+            bar: { groupWidth: "90%" },
+            legend: { position: "none" },
+        };
+        var chart = new google.visualization.BarChart(document.getElementById("barchart_values2"));
+        chart.draw(view, options);
+    }
+    function exportar1() {
+        $("#downloadmedallas").table2excel({
+            exclude: ".noExl",
+            name: "Detalle",
+            filename: "Reconocimientos",
+            fileext: ".xls"
+        });
+    }
+</script>
+
+@foreach (var item in lo3)
+{
+    <script> 
+    google.charts.setOnLoadCallback(drawChart);
+    function drawChart() {
+        var color = [];
+        color[0] = "#ffc107";
+        color[1] = "#8bc34a";
+        color[2] = "#009688";
+        color[3] = "#196fb3";
+        color[4] = "#196fb3";
+        color[5] = "#196fb3";
+        color[6] = "#196fb3";
+        color[7] = "#196fb3";
+        color[8] = "#196fb3";
+        color[9] = "#196fb3";
+
+        var tabla = document.getElementById("tab_categorias_@(item.nombre.Replace(" ", "_").Replace("Ñ", "N"))");
+        var nc = tabla.rows.length - 1;
+        var data = new google.visualization.DataTable();
+        data.addColumn('string', 'Categoría');
+        data.addColumn('number', 'Medallas');
+        data.addColumn({ type: 'string', role: 'annotation' });
+        data.addColumn({ type: 'string', role: 'style' });  
+
+        for (var i = 1; i <= nc; i++) {
+            var cell = tabla.rows[i].cells;
+            var tf = cell[0].innerHTML;
+            var val = cell[1].innerHTML;
+            data.addRows([[tf, Number(val), val, '@color[colornum]']]);
+        }
+        var view = new google.visualization.DataView(data);
+        view.setColumns([0, 1,
+            2, 3]);
+
+        var options = {
+            backgroundColor: { fill: 'transparent' },
+            vAxis: {
+                textStyle: {
+                    fontSize: 12, // or the number you want
+                    color: 'transparent'
+                }
+
+            }, hAxis: {
+                textStyle: {
+                    fontSize: 12, // or the number you want
+                    color: 'transparent'
+                },
+              viewWindowMode: 'explicit',
+            viewWindow: {
+                max:'@maxmedallas',
+                min: '0'
+            }
+
+            }, chartArea: {
+                top: "5%",
+                width: "100%",
+                left:"0%"
+            },
+            width: "100%",
+            height: 100,
+            bar: { groupWidth: "95%" },
+            legend: { position: "none" },
+        };
+
+
+        var container = document.getElementById('columnchart_values_@(item.nombre.Replace(" ", "_").Replace("Ñ", "N"))');
+        var chart = new google.visualization.BarChart(container);
+        var numx = 125;
+        //var imagenes = [];
+        //imagenes[0] = "http://www.electrodunas.com/unaplausoparati/Content/Medalla1_preview_rev_1.png";
+        //imagenes[1] = "http://www.electrodunas.com/unaplausoparati/Content/Medalla2_preview_rev_1.png";
+        //imagenes[2] = "http://www.electrodunas.com/unaplausoparati/Content/Medalla3_preview_rev_1.png";
+        //imagenes[3] = "http://www.electrodunas.com/unaplausoparati/Content/Medalla4_preview_rev_1.png";
+        //imagenes[4] = "http://www.electrodunas.com/unaplausoparati/Content/Medalla5_preview_rev_1.png";
+        //imagenes[5] = "http://www.electrodunas.com/unaplausoparati/Content/Medalla6_preview_rev_1.png";
+        //imagenes[6] = "http://www.electrodunas.com/unaplausoparati/Content/Medalla7_preview_rev_1.png";
+        //var nim = 0;
+        //google.visualization.events.addListener(chart, 'ready', function () {
+        //    var layout = chart.getChartLayoutInterface();
+        //    var boundsChart = layout.getChartAreaBoundingBox();
+
+        //    var labels = container.getElementsByTagName('text');
+        //    Array.prototype.forEach.call(labels, function (label) {
+        //        if (label.getAttribute('fill') === 'none') {
+        //            var bounds = label.getBBox();
+        //            var whiteHat = container.appendChild(document.createElement('img'));
+        //            whiteHat.src = imagenes[nim];
+        //            whiteHat.className = 'whiteHat';
+        //            whiteHat.style.top = 570 + 'px';
+        //            whiteHat.style.left = (bounds.x + 10) + 'px';
+        //            numx = numx + 105;
+        //            nim++;
+        //        }
+        //    });
+        //});
+        chart.draw(view, options);
+    }
+    </script>
+    colornum++;
+}

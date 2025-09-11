@@ -1,0 +1,91 @@
+﻿@{
+    ViewBag.Title = "Completar Información";
+} 
+<style>
+    .formfield {
+        padding: 10px;
+        border: 2px solid #16b0b8;
+        border-radius: 20px;
+        margin: 5px;
+        background-color: white;
+    }
+
+    .imgmed {
+        transition: 0.5s all;
+        margin: 10px;
+        cursor: pointer;
+        filter: grayscale(0.7);
+    }
+
+        .imgmed:hover {
+            transform: scale(1.2);
+            filter: grayscale(0);
+        }
+
+    .txtmed {
+        height: 45px;
+        border: 1px solid #e1e1e1;
+        padding: 5px;
+        font-size: 14px;
+        width: 100%;
+        max-width: 95%;
+        color: #626264;
+        border-radius: 10px;
+    }
+
+        .txtmed:focus {
+            outline: none;
+        }
+
+    .medactive {
+        transform: scale(1.2);
+        filter: grayscale(0);
+    }
+</style>
+<div style="margin:0 auto;text-align:center;padding:0px 10px 0px 10px;max-width: 500px;">
+    <div style="padding:10px 10px 20px 10px;">
+        <label>Hola, @Session["Nombre"] </label> 
+    </div>
+
+    <div id="tmenu" class=" slide-in-fwd-center">
+        <div class=" ">
+            <a href="@Url.Action("Index","Home")">  <img src="~/Content/salir.png" width="110" />  </a>
+        </div>
+    </div>
+    @using (Html.BeginForm())
+    {
+
+
+        <div>
+            <div class="wrap-login100" style=" vertical-align:top; ">
+            
+                <div class=" validate-form" style="    width: 100%   ;display: inline-block;vertical-align:top; margin:0 auto;   padding: 10px;">
+                    <div style="   padding: 20px 15px 74px 15px;">
+                        <h4 style="color: #676767;">Completar información</h4>
+
+                        <div class="wrap-input100 validate-input m-b-18" data-validate="Username is required">
+                            <input type="text" name="usuario" hidden value="@ViewBag.Usuario" />
+                            <input class="input" type="password" name="pass" placeholder="Nueva Clave"> 
+                        </div>
+                        <div class="wrap-input100 validate-input m-b-18" data-validate="Ingrese día de su cumpleaños">
+
+                            <input class="input" type="password" name="repass" placeholder="Confirme Nueva Clave"> 
+                        </div>
+                        <div class="wrap-input100 validate-input m-b-18" data-validate="Ingrese día de su cumpleaños">
+
+                            <input class="input" type="email" name="email" placeholder="Correo" value="@Session["Correo"]"> 
+                        </div>
+                        <div class="container-login100-form-btn" style="margin-top: 10px;">
+                            <button type="submit" class="btn-success">
+                                Confirmar Información
+                            </button>
+                        </div>
+                        <div style="color:red;width:100%;text-align:center;">
+                            @ViewBag.Mensaje
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>

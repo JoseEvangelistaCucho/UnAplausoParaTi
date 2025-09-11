@@ -1,0 +1,156 @@
+﻿@{
+    ViewBag.Title = "Inicio";
+}
+<style>
+    .menuopcionsmall {
+        width: 100px;
+        height: 100px;
+        border-radius: 10px;
+        padding: 20px;
+        color: white;
+        cursor: pointer;
+    }
+        .menuopcionsmall img:hover {
+            -webkit-animation: slide-top 0.5s cubic-bezier(0.250, 0.460, 0.450, 0.940) both;
+            animation: slide-top 0.5s cubic-bezier(0.250, 0.460, 0.450, 0.940) both;
+        }
+    .menuopcion { 
+        border-radius: 10px;
+        padding: 20px;
+        color: white;
+        cursor:pointer;
+      
+    }
+        .menuopcion img:hover {
+            -webkit-animation: slide-top 0.5s cubic-bezier(0.250, 0.460, 0.450, 0.940) both;
+            animation: slide-top 0.5s cubic-bezier(0.250, 0.460, 0.450, 0.940) both;
+        }
+
+
+       @@-webkit-keyframes slide-top {
+  0% {
+    -webkit-transform: translateY(0);
+            transform: translateY(0);
+  }
+  100% {
+    -webkit-transform: translateY(-15px);
+            transform: translateY(-15px);
+  }
+}
+@@keyframes slide-top {
+  0% {
+    -webkit-transform: translateY(0);
+            transform: translateY(0);
+  }
+  100% {
+    -webkit-transform: translateY(-15px);
+            transform: translateY(-15px);
+  }
+} 
+    .is-red{
+        background-color:red;
+    }
+    .is-bluelight {
+        background-color: #0aa9b8;
+    }
+    .is-green {
+        background-color: #00485d;
+    }
+    .is-orange {
+        background-color: #faa627;
+    }
+    #menu{
+        margin:10px auto;
+        text-align:center;
+    }
+    #menu table{
+        margin:0 auto;
+    }
+        #menu table td{
+           text-align:center;
+           padding:10px;
+        }
+  
+    .slide-in-fwd-center {
+        -webkit-animation: slide-in-fwd-center 0.4s cubic-bezier(0.250, 0.460, 0.450, 0.940) both;
+        animation: slide-in-fwd-center 0.4s cubic-bezier(0.250, 0.460, 0.450, 0.940) both;
+    }
+
+    @@-webkit-keyframes slide-in-fwd-center {
+  0% {
+    -webkit-transform: translateZ(-1400px);
+            transform: translateZ(-1400px);
+    opacity: 0;
+  }
+  100% {
+    -webkit-transform: translateZ(0);
+            transform: translateZ(0);
+    opacity: 1;
+  }
+}
+@@keyframes slide-in-fwd-center {
+  0% {
+    -webkit-transform: translateZ(-1400px);
+            transform: translateZ(-1400px);
+    opacity: 0;
+  }
+  100% {
+    -webkit-transform: translateZ(0);
+            transform: translateZ(0);
+    opacity: 1;
+  }
+}
+    .fcontainer {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+</style>
+
+<div id="menu">
+    <div style="padding:10px 10px 20px 10px;">
+        <label>Hola, @Session["Nombre"] </label>
+        <a href="@Url.Action("CambiarClave")" style="position: absolute; right: 5px;"><img src="~/Content/btnclave.png" width="150" /></a>
+    </div>
+   
+    <div id="tmenu" class=" slide-in-fwd-center">
+        <div class=" ">
+            <a href="@Url.Action("LogOff","Home")">  <img src="~/Content/salir.png" width="180" />  </a>
+        </div>
+        <div class="fcontainer">
+            <div class="menuopcion ">
+                <a onclick="submenu()"> <img src="~/Content/opcionA.png" width="200" /></a>
+            </div>
+            <div class="menuopcion ">
+                <a href="@Url.Action("MisMedallas","Inicio")"> <img src="~/Content/opcionB.png" width="200" /></a>
+            </div>
+            <div class="menuopcion ">
+                <a href="@Url.Action("Index", "Administracion")"> <img src="~/Content/opcionC.png" width="200" /></a>
+            </div>
+        </div>
+    </div>
+    <div id="tsubmenu" class=" slide-in-fwd-center" style="display:none;">
+        <div class=" ">
+            <img onclick="submenuback();" src="~/Content/iramenu.png" width="180" />
+        </div>
+        <div class="fcontainer">
+            <div class="menuopcion ">
+                <a href="@Url.Action("Otorgar","Inicio")"> <img src="~/Content/individual.png" width="200" /></a>
+            </div>
+            <div class="menuopcion ">
+                <a href="@Url.Action("OtorgarGrupal","Inicio")">  <img src="~/Content/grupal.png" width="200" /></a>
+            </div>
+        </div>
+    </div> 
+    </div>
+    <script>
+        function submenu() {
+            $("#tmenu").hide();
+            $("#tsubmenu").show();
+        }
+        function submenuback() {
+            $("#tmenu").show();
+            $("#tsubmenu").hide();
+        }
+    </script>

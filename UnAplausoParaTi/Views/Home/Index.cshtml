@@ -1,0 +1,38 @@
+﻿@{
+    ViewBag.Title = "Login";
+}
+<style>
+    form {
+        width: 80%; 
+        margin: 20px auto;
+        background: linear-gradient(red,red,red);
+        padding: 50px;
+        background: linear-gradient(308deg, #004b66, #095a6d, #007b8c, #ae9f4a);
+        border-radius: 10px;
+        color: white;
+        display:block;
+    } 
+</style>
+<div style="max-width:700px; margin:0 auto;padding:10px;    margin-top: 100px;">
+   @using (Html.BeginForm())
+   {
+        <div>
+            <h3>INICIAR SESIÓN</h3>
+        </div>
+
+        <div>
+            <input required class="input" placeholder="DNI" type="text" name="username" />
+        </div>
+        <div>
+            <input required class="input" placeholder="Contraseña" type="password" name="pass" />
+        </div>
+        <div>
+            <button class="btn-success" type="submit"  >Ingresar</button>
+            <div>@ViewBag.Mensaje</div>
+        </div>
+        <div>
+            <br />
+            <a class="link" href="@Url.Action("RecuperarClave")">Olvidé mi contraseña</a>
+        </div>
+   }
+</div> 
