@@ -1,38 +1,193 @@
 ﻿@{
-    ViewBag.Title = "Login";
+    ViewData["Title"] = "Inicio";
 }
 <style>
-    form {
-        width: 80%; 
-        margin: 20px auto;
-        background: linear-gradient(red,red,red);
-        padding: 50px;
-        background: linear-gradient(308deg, #004b66, #095a6d, #007b8c, #ae9f4a);
-        border-radius: 10px;
-        color: white;
-        display:block;
-    } 
+
+
+
+    /* ===== Acciones (tarjetas) ===== */
+    .actions {
+        margin-top: 1.25rem;
+    }
+
+
+    .tile-card {
+        border-radius: 20px;
+        color: #fff;
+        height: 165px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 16px 36px rgba(0,0,0,.18);
+        position: relative;
+        overflow: hidden;
+        transition: transform 0.8s ease, box-shadow .2s ease;
+    }
+
+        .tile-card .title {
+            /* color: #fff;*/
+            margin-top: .75rem;
+            font-size: 1.05rem;
+            letter-spacing: .3px;
+        }
+
+        .tile-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 18px 42px rgba(0,0,0,.22);
+        }
+
+        .tile-card svg {
+            opacity: .9;
+        }
+
+
+    .tile--teal {
+        background: #4698C2;
+    }
+
+    .tile--blue {
+        background: #3C69C9;
+    }
+
+    .tile--green {
+        background: #06983d;
+    }
+
+
+    /* Borde interno decorativo tipo mock */
+    .ring::after {
+        content: "";
+        position: absolute;
+        inset: .85rem;
+        border: 1px solid var(--ring);
+        border-radius: 16px;
+        pointer-events: none;
+    }
+
+    .d-none{
+        display:none;
+    }
 </style>
-<div style="max-width:700px; margin:0 auto;padding:10px;    margin-top: 100px;">
-   @using (Html.BeginForm())
-   {
-        <div>
-            <h3>INICIAR SESIÓN</h3>
+
+<!-- Fila: saludo + salir + cambiar contraseña -->
+<div class="columns is-vcentered is-mobile is-multiline">
+    <div class="column is-12 has-text-centered">
+        <p class="greeting">Hola, <span id="userName">Usuario</span></p>
+    </div>
+    <div>
+
+
+        <div class="column is-12 has-text-centered mb-4">
+            <a class="button logout-button" href="#" id="btnLogout" aria-label="Salir">
+                <span class="icon" aria-hidden="true">❌</span>
+                <span>&nbsp;SALIR</span>
+            </a>
         </div>
 
-        <div>
-            <input required class="input" placeholder="DNI" type="text" name="username" />
+        @*
+        <div class="column is-12-desktop is-4-desktop is-offset-8-desktop is-12-tablet has-text-right">
+            <a class="side-panel" href="#" id="btnChangePwd" aria-label="Cambiar contraseña">
+                <span class="icon is-medium" aria-hidden="true">🔑</span>
+                <div>
+                    <div class="has-text-weight-bold is-size-6">CAMBIAR</div>
+                    <div class="is-size-7">CONTRASEÑA</div>
+                </div>
+            </a>
         </div>
-        <div>
-            <input required class="input" placeholder="Contraseña" type="password" name="pass" />
+        *@
+
+
+        <!-- Fila: acciones principales -->
+        <div class="actions">
+            <div class="columns is-centered is-variable is-6">
+                <!-- Otorgar medalla -->
+                <div class="column is-3-desktop is-4-tablet is-10-mobile">
+                    <a href="#" class="tile-card tile--teal ring has-text-centered" id="btnOtorgar" aria-label="Otorgar medalla">
+                        <span class="icon is-large" aria-hidden="true">
+                            <!-- pulgar arriba -->
+                            <svg width="46" height="46" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" role="img"><path d="M14 9V5a3 3 0 0 0-3-3l-1 6H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h7.5a2 2 0 0 0 1.94-1.515l1.36-5.44A2 2 0 0 0 14.83 12H12" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                        </span>
+                        <div class="title is-6">OTORGAR MEDALLA</div>
+                    </a>
+                </div>
+
+
+                <!-- Mis medallas -->
+                <div class="column is-3-desktop is-4-tablet is-10-mobile">
+                    <a href="#" class="tile-card tile--blue ring has-text-centered" id="btnMisMedallas" aria-label="Mis medallas">
+                        <span class="icon is-large" aria-hidden="true">
+                            <!-- medalla -->
+                            <svg width="46" height="46" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" role="img"><circle cx="12" cy="12" r="4.5" stroke="white" stroke-width="1.6" /><path d="M8 2l4 5 4-5" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                        </span>
+                        <div class="title is-6">MIS MEDALLAS</div>
+                    </a>
+                </div>
+
+
+                <!-- Informes -->
+                <div class="column is-3-desktop is-4-tablet is-10-mobile">
+                    <a href="#" class="tile-card tile--green ring has-text-centered" id="btnInformes" aria-label="Informes">
+                        <span class="icon is-large" aria-hidden="true">
+                            <!-- documento -->
+                            <svg width="46" height="46" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" role="img"><path d="M7 2h6l4 4v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" stroke="white" stroke-width="1.6" /><path d="M13 2v4h4" stroke="white" stroke-width="1.6" /></svg>
+                        </span>
+                        <div class="title is-6">INFORMES</div>
+                    </a>
+                </div>
+            </div>
         </div>
-        <div>
-            <button class="btn-success" type="submit"  >Ingresar</button>
-            <div>@ViewBag.Mensaje</div>
+    </div>
+</div>
+
+
+<div id="otorgar-medalla">
+    <div class="column is-12 has-text-centered mb-4">
+        <a class="button logout-button" href="#" id="btnReturn" aria-label="Salir">
+            <span class="icon" aria-hidden="true">❌</span>
+            <span>&nbsp;REGRESAR</span>
+        </a>
+    </div>
+    <!-- Fila: acciones principales -->
+    <div class="actions">
+        <div class="columns is-centered is-variable is-6">
+            <!-- Mis medallas -->
+            <div class="column is-3-desktop is-4-tablet is-10-mobile">
+                <a href="#" class="tile-card tile--blue ring has-text-centered" id="btnMisMedallas" aria-label="Mis medallas">
+                    <span class="icon is-large" aria-hidden="true">
+                        <!-- medalla -->
+                        <svg width="46" height="46" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" role="img"><circle cx="12" cy="12" r="4.5" stroke="white" stroke-width="1.6" /><path d="M8 2l4 5 4-5" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                    </span>
+                    <div class="title is-6">MIS MEDALLAS</div>
+                </a>
+            </div>
+
+
+            <!-- Informes -->
+            <div class="column is-3-desktop is-4-tablet is-10-mobile">
+                <a href="#" class="tile-card tile--green ring has-text-centered" id="btnInformes" aria-label="Informes">
+                    <span class="icon is-large" aria-hidden="true">
+                        <!-- documento -->
+                        <svg width="46" height="46" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" role="img"><path d="M7 2h6l4 4v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" stroke="white" stroke-width="1.6" /><path d="M13 2v4h4" stroke="white" stroke-width="1.6" /></svg>
+                    </span>
+                    <div class="title is-6">INFORMES</div>
+                </a>
+            </div>
         </div>
-        <div>
-            <br />
-            <a class="link" href="@Url.Action("RecuperarClave")">Olvidé mi contraseña</a>
-        </div>
-   }
-</div> 
+    </div>
+</div>
+
+<script>
+
+
+    document.getElementById("btnOtorgar").addEventListener("click", () => {
+      // alterna la clase 'resaltado'
+      document.getElementById("otorgar-medalla").classList.toggle("d-none");
+    });
+
+    document.getElementById("btnReturn").addEventListener("click", () => {
+      // alterna la clase 'resaltado'
+    div.classList.remove("d-none");
+    });
+
+</script>

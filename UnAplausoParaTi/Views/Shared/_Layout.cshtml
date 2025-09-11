@@ -1,133 +1,65 @@
 ﻿<!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@ViewBag.Title - Un Aplauso Para Ti</title>
-    <script src="~/Scripts/jquery-3.7.1.min.js"></script>
-    <link rel="preconnect" href="https://fonts.gstatic.com">
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400&display=swap" rel="stylesheet">
-    <style>
-         
-        body {
-            margin: 0;
-            padding: 0;
-            height: 100%;
-            font-family: "Fira Sans";
-        }
-        .headr {
-            height: 100px;
-            background: url('../../Content/bannerheader.png') no-repeat no-repeat;
-            background-attachment: fixed;
-            background-size: inherit;
-        }
-
-            .headr img {
-                height: 100%;
-                width: 100%;
-                object-fit: contain;
-            }
-
-
-        .footer {
-            max-height: 130px;
-            width: 100%;
-            padding: 10px 0px 10px 0px;
-            text-align: center;
-            height: 70px;
-            background: url('../../Content/bannerfooter.png') no-repeat no-repeat;
-            background-size: inherit;
-            position: fixed;
-            bottom: 0;
-            margin-top: auto;
-        }
-            .footer img {
-                width: 100%;
-                max-width:460px;
-            }
-
-        html { 
-            height:100%;
-            /*background: linear-gradient(360deg, #d9f3ff, transparent);*/
-        }
-        .input {
-            width: 98%;
-            padding: 10px;
-            border: 0px;
-            border-radius: 5px;
-            margin-top: 10px;
-            margin-bottom: 10px;
-            text-indent: 10px;
-        }
-
-        .btn-success {
-            border: 0px;
-            padding: 10px 50px 10px 50px;
-            background-color: #f9a126;
-            color: #007487;
-            color: white;
-            border-radius: 10px;
-            cursor: pointer;
-        }
-
-            .btn-success:hover {
-                background-color: #e48f10;
-            }
-
-        .btn-link {
-            border: 0px;
-            padding: 5px 10px 5px 10px;
-            background-color: #f9a126;
-            color: #007487;
-            color: white;
-            border-radius: 10px;
-            cursor: pointer;
-        }
-        .btn-link img {
-            vertical-align:middle;
-        }
-            .btn-link:hover {
-                background-color: #e48f10;
-            }
-
-        .link {
-            color: #09c6e8;
-        }
-        #page-container {
-            position: relative;
-            min-height: 100%;
-            background: linear-gradient(360deg, #d9f3ff, transparent);
-        }
-        #content-wrap {
-            padding-bottom: 2.5rem; /* Footer height */
-        }
-        #content {
-            padding-bottom: 100px;
-            /* Height of the footer element */
-        }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - UnAplausoParaTi</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/UnAplausoParaTi.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.2/css/bulma.min.css">
 </head>
-<body style="height:100%;">
-    <div id="page-container">
-        <div class="headr">
-            <div style="display:flex;height:100%;justify-content:space-between">
-                <div style="padding:5px 15px 15px 50px">
-                    <img src="~/Content/Mobile/logoapp.png" />
+<body>
+    <header>
+        <!-- ===== HEADER ===== -->
+        <nav class="navbar brandbar" role="navigation" aria-label="navegación principal">
+            <div class="container">
+                <div class="navbar-brand">
+                    <a class="navbar-item" href="#" aria-label="Inicio">
+                        <img src="/assets/logo-aplauso.svg" alt="Un aplauso para ti" style="height:40px;" onerror="this.replaceWith(document.createTextNode('Un aplauso para ti'))" />
+                    </a>
+                    <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false" data-target="navMenu">
+                        <span aria-hidden="true"></span>
+                        <span aria-hidden="true"></span>
+                        <span aria-hidden="true"></span>
+                    </a>
                 </div>
-                <div style="padding:15px 50px 0px 15px">
-                    <img src="~/Content/Mobile/titulo.png" />
+
+
+                <div id="navMenu" class="navbar-menu">
+                    <div class="navbar-start"></div>
+                    <div class="navbar-end">
+                        <div class="navbar-item">
+                            <div class="programa-title is-size-6">
+                                <span>PROGRAMA DE</span>
+                                <span class="highlight">RECONOCIMIENTO</span>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
-        </div>
-        <div id="content">
+        </nav>
+    </header>
+
+    <!-- ===== MAIN ===== -->
+    <main class="section dashboard">
+        <div class="container">
             @RenderBody()
         </div>
+    </main>
 
-    </div>
-    <div class="footer">
-        <img style="margin:0 auto; margin-top:10px;"   src="~/Content/Mobile/footer.png" />
-    </div>
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="content has-text-centered">
+            <div class="partner-logos is-flex is-justify-content-center is-align-items-center is-flex-wrap-wrap">
+                <img src="/assets/logo-geb.svg" alt="Grupo Energía Bogotá" onerror="this.replaceWith(document.createTextNode('Grupo Energía Bogotá'))">
+                <img src="/assets/logo-peru-power.svg" alt="Contugas" onerror="this.replaceWith(document.createTextNode('Contugas'))">
+            </div>
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
 </body>
-
 </html>

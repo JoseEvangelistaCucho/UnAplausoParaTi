@@ -1,0 +1,351 @@
+﻿@{
+
+    Layout = null;
+
+}
+@{
+    Layout = null;
+
+}
+<link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Un aplauso para ti – Iniciar sesión</title>
+    <!-- Bulma CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.2/css/bulma.min.css">
+    <style>
+        /* =====================
+               🔧 Personalización rápida
+               Cambia estos tokens para adaptar colores y estilos
+               ===================== */
+        :root {
+            --brand-teal-1: #0f8f9c; /* superior header */
+            --brand-teal-2: #0c7180; /* inferior header */
+            --brand-deep: #0b4e56; /* acentos oscuros */
+            --brand-light: #e9f4f6; /* fondos suaves */
+            --brand-orange: #f4a024; /* botones/acento */
+            --input-bg: #e9eef9; /* fondo inputs */
+        }
+
+        html, body {
+            height: 100%;
+            background: linear-gradient(180deg, #ffffff 0%, #f1fbff 60%, #e6f6f9 100%);
+        }
+
+        /* ======= Header / Nav ======= */
+        .brandbar {
+            background: linear-gradient(90deg, var(--brand-teal-1) 0%, var(--brand-teal-2) 65%, rgba(244,160,36,0.65) 100%);
+            color: #fff;
+        }
+
+            .brandbar .navbar-item, .brandbar .navbar-link {
+                color: #fff;
+            }
+
+            .brandbar .is-strong {
+                font-weight: 800;
+                letter-spacing: .5px;
+            }
+
+        /* ======= Login card ======= */
+        .login-wrapper {
+            min-height: calc(100vh - 190px); /* viewport menos header/footer */
+        }
+
+        .login-card.card {
+            border-radius: 16px;
+            background: linear-gradient(145deg, #0e6c7b, #0a5360);
+            box-shadow: 0 18px 50px rgba(11, 78, 86, .25);
+        }
+
+        .login-card .card-content {
+            color: #fff;
+        }
+
+        .login-title {
+            color: #fff;
+            font-weight: 800;
+            letter-spacing: .4px;
+        }
+
+        .field .label {
+            color: #e9f4f6;
+            font-weight: 600;
+        }
+
+        .input.custom {
+            background: var(--input-bg);
+            border: none;
+        }
+
+            .input.custom:focus {
+                outline: 3px solid rgba(255,255,255,.35);
+            }
+
+        .button.is-brand {
+            background: var(--brand-orange);
+            color: #111;
+            font-weight: 700;
+            border: 0;
+        }
+
+            .button.is-brand:hover {
+                filter: brightness(0.95);
+            }
+
+        .helper-links a {
+            color: #bfe9ee;
+        }
+
+            .helper-links a:hover {
+                color: #ffffff;
+                text-decoration: underline;
+            }
+
+        /* ======= Footer ======= */
+        footer.footer {
+            padding: 1.25rem 1rem;
+            border-top: 1px solid rgba(0,0,0,.06);
+            background: linear-gradient(180deg, #f7fbfc 0%, #eef7f8 100%);
+        }
+
+        .partner-logos img {
+            height: 28px;
+            margin: .25rem 1rem;
+            filter: grayscale(100%);
+            opacity: .9;
+        }
+
+            .partner-logos img:hover {
+                filter: none;
+                opacity: 1;
+            }
+
+        /* ======= Responsive tweaks ======= */
+        @@media (max-width: 768px) {
+            .login-card
+
+        {
+            margin: 0 1rem;
+        }
+
+        }
+    </style>
+</head>
+<body>
+    <!-- ================= HEADER / NAV ================= -->
+    <nav class="navbar brandbar" role="navigation" aria-label="navegación principal">
+        <div class="container">
+            <div class="navbar-brand">
+                <a class="navbar-item" href="#" aria-label="Inicio">
+                    <!-- Reemplaza por tu logo -->
+                    <img src="/assets/logo-aplauso.svg" alt="Un aplauso para ti" style="height:38px;" onerror="this.replaceWith(document.createTextNode('Un aplauso para ti'))" />
+                </a>
+                <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false" data-target="navMenu">
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                </a>
+            </div>
+
+            <div id="navMenu" class="navbar-menu">
+                <div class="navbar-start">
+                    <!-- espacio para enlaces si los necesitas -->
+                </div>
+                <div class="navbar-end">
+                    <div class="navbar-item">
+                        <span class="is-size-6 has-text-weight-semibold">PROGRAMA DE&nbsp;</span>
+                        <span class="is-size-5 is-strong">RECONOCIMIENTO</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ================= BODY (LOGIN) ================= -->
+    <main class="section login-wrapper">
+        <div class="container">
+            <div class="columns is-centered is-vcentered is-mobile">
+                <div class="column is-10-tablet is-6-desktop is-5-widescreen">
+                    <div class="card login-card">
+                        <div class="card-content p-6">
+                            <h1 class="title is-4 login-title">INICIAR SESIÓN</h1>
+
+                            <form action="@(Url.Action("ValidarSesion", "login"))" method="post" class="mt-4" novalidate>
+                                <!-- Usuario / DNI -->
+                                <div class="field">
+                                    <label class="label" for="username">Usuario / DNI</label>
+                                    <div class="control has-icons-left">
+                                        <input id="username" name="Usuario" class="input custom is-medium" type="text" placeholder="47789733" autocomplete="username" required>
+                                        <span class="icon is-left">🧑</span>
+                                    </div>
+                                </div>
+
+                                <!-- Contraseña -->
+                                <div class="field">
+                                    <label class="label" for="password">Contraseña</label>
+                                    <div class="control has-icons-left has-icons-right">
+                                        <input id="password" name="Contraseña" class="input custom is-medium" type="password" placeholder="••••••••" autocomplete="current-password" required>
+                                        <span class="icon is-left">🔒</span>
+                                        <button type="button" class="button is-small is-light" style="position:absolute; right:.5rem; top:.5rem" aria-label="Mostrar u ocultar contraseña" id="togglePwd">👁️</button>
+                                    </div>
+                                </div>
+
+                                <!-- Submit -->
+                                <div class="field mt-5">
+                                    <div class="control">
+                                        <button type="submit" class="button is-brand is-medium is-rounded">Ingresar</button>
+                                    </div>
+                                </div>
+
+                                <p class="helper-links mt-2">
+                                    <a href="#">Olvidé mi contraseña</a>
+                                </p>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+        <div class="content has-text-centered">
+            <div class="partner-logos is-flex is-justify-content-center is-align-items-center is-flex-wrap-wrap">
+                <!-- Reemplaza rutas por tus logos reales -->
+                <img src="/assets/logo-geb.svg" alt="Grupo Energía Bogotá" onerror="this.replaceWith(document.createTextNode('GEB'))">
+                <img src="/assets/logo-electrodunas.svg" alt="ElectroDunas" onerror="this.replaceWith(document.createTextNode('ElectroDunas'))">
+                <img src="/assets/logo-cantalloc.svg" alt="Cantalloc" onerror="this.replaceWith(document.createTextNode('Cantalloc'))">
+                <img src="/assets/logo-peru-power.svg" alt="Peru Power Co." onerror="this.replaceWith(document.createTextNode('Peru Power Co.'))">
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Burger menu (Bulma)
+        document.addEventListener('DOMContentLoaded', () => {
+          const $burgers = Array.prototype.slice.call(document.querySelectorAll('.navbar-burger'), 0);
+          $burgers.forEach(el => {
+            el.addEventListener('click', () => {
+              const target = el.dataset.target;
+              const $target = document.getElementById(target);
+              el.classList.toggle('is-active');
+              $target.classList.toggle('is-active');
+            });
+          });
+        });
+
+        // Toggle password visibility
+        const btn = document.getElementById('togglePwd');
+        const pwd = document.getElementById('password');
+        if(btn && pwd){
+          btn.addEventListener('click', () => {
+            const isPwd = pwd.type === 'password';
+            pwd.type = isPwd ? 'text' : 'password';
+            btn.textContent = isPwd ? '🙈' : '👁️';
+          });
+        }
+    </script>
+</body>
+</html>
+
+
+
+<script src="~/js/config.js"></script>
+
+@if (!string.IsNullOrEmpty(ViewBag.dev))
+{
+    <div id="dev"></div>
+}
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        var isDev = document.getElementById("dev");
+
+        var site ="";
+        if(isDev && isDev != null){
+           site = siteConfi;
+        }
+
+
+        document.addEventListener('submit', async (e) => {
+          const form = e.target;
+        
+
+          e.preventDefault();
+          try {
+            const resp = await fetch(form.action, {
+              method: 'POST',
+              body: new FormData(form),
+              headers: { 'X-Requested-With': 'XMLHttpRequest' }
+            });
+            const ct = resp.headers.get('content-type') || '';
+
+            if (ct.includes('application/json')) {
+              const data = await resp.json();
+              console.log(data);
+              console.log(data.respuesta.idRespuesta);
+              if (data.respuesta.idRespuesta===0) {
+                 alert("Ok");
+                 window.location.href = data.respuesta.detalle;
+
+                return;
+              }else{
+                alert("ERROR");
+              }
+            }
+
+          } catch {
+
+
+          }
+        });
+
+
+
+
+
+
+
+        // document.getElementById("ingresar").addEventListener("click", function () {
+
+        // const loginData = {
+        //     Usuario: document.getElementById('Usuario').value,
+        //     Contraseña: document.getElementById('Contraseña').value
+        // };
+
+        //     const response =  fetch(site +'/Login/ValidarSesion', {
+        //         method: 'POST',
+        //         headers: {
+        //             'Content-Type': 'application/json'
+        //         },
+        //         body: JSON.stringify(loginData)
+        //     })
+        //   .then(response => {
+        //    if (!response.ok) {
+        //      throw new Error(`HTTP ${response.status}`);
+        //    }
+        //    return response.json();
+        //  })
+        //  .then(resultado => {
+        //     console.log("resultado",resultado);
+
+        //     if (resultado.respuesta.idRespuesta ==0) {
+        //         window.location.href = resultado.respuesta.detalle;
+        //     }else{
+        //        alert(resultado.respuesta.mensaje);
+        //     }
+        //  })
+        //    .catch(err => console.error("Error recargando captcha:", err));
+        // });
+
+
+    });
+</script>

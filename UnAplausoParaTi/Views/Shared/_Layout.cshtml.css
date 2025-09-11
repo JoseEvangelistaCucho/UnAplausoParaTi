@@ -1,0 +1,162 @@
+﻿/* ===== Tokens de marca y estilos base ===== */
+:root {
+    --brand-teal-1: #0f8f9c; /* header gradiente */
+    --brand-teal-2: #0c7180; /* header gradiente */
+    --brand-deep: #0b4e56; /* acento oscuro */
+    --brand-dark: #083b44; /* azul profundo para tarjetas */
+    --brand-orange: #f4a024; /* botones/acento */
+    --brand-pink: #ff117a; /* salir */
+    --panel-teal: #0a8c98; /* card teal */
+    --panel-blue: #0d4152; /* card blue */
+    --panel-orange: #f5a623; /* card orange */
+    --bg-soft-1: #ffffff; /* fondo superior */
+    --bg-soft-2: #eaf6fb; /* fondo inferior */
+    --ring: rgba(255,255,255,.55);
+}
+
+
+
+html, body {
+    height: 100%;
+    background: linear-gradient(90deg,rgba(49, 78, 143, 1) 0%, rgba(56, 161, 37, 1) 100%) !important;
+}
+
+body {
+    background: linear-gradient(90deg,rgba(49, 78, 143, 1) 0%, rgba(56, 161, 37, 1) 100%) !important;
+}
+
+
+/* ===== Header / Nav ===== */
+.brandbar {
+    background: linear-gradient(90deg,rgba(49, 78, 143, 1) 0%, rgba(56, 161, 37, 1) 100%);
+    color: #fff;
+}
+
+    .brandbar .navbar-item, .brandbar .navbar-link {
+        color: #fff;
+    }
+
+.programa-title {
+    display: flex;
+    align-items: center;
+    gap: .25rem;
+    color: #fff;
+    font-weight: 700;
+    letter-spacing: .3px;
+}
+
+    .programa-title .highlight {
+        color: var(--brand-orange);
+        font-weight: 800;
+        text-shadow: 0 1px 0 rgba(0,0,0,.15);
+    }
+
+
+/* ===== Main ===== */
+.dashboard {
+    padding-top: 1.25rem;
+    padding-bottom: 1.25rem;
+    min-height: calc(100vh - 180px);
+}
+
+
+.greeting {
+    text-align: center;
+    font-weight: 600;
+    color: #254;
+    margin-bottom: .75rem;
+}
+
+
+.logout-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--brand-pink), #ff4b9a);
+    color: #fff;
+    border-radius: 16px;
+    height: 90px;
+    width: 220px;
+    font-weight: 800;
+    letter-spacing: .3px;
+    box-shadow: 0 16px 36px rgba(255,17,122,.25);
+    transition: transform .08s ease, filter .2s ease;
+}
+
+    .logout-button:hover {
+        transform: translateY(-1px);
+        filter: brightness(1.03);
+    }
+
+
+
+/* ===== Panel lateral Cambiar contraseña ===== */
+.side-panel {
+    border-radius: 16px;
+    padding: 1rem 1.25rem;
+    background: linear-gradient(145deg, #0f6a7a, #0c4b56);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    box-shadow: 0 12px 26px rgba(0,0,0,.18);
+}
+
+
+/* ===== Footer ===== */
+footer.footer {
+    padding: 3rem .75rem;
+    background: linear-gradient(90deg,rgba(49, 78, 143, 1) 0%, rgba(56, 161, 37, 1) 100%);
+}
+
+.partner-logos img {
+    height: 28px;
+    margin: .25rem 1rem;
+    filter: grayscale(100%);
+    opacity: .9;
+}
+
+    .partner-logos img:hover {
+        filter: none;
+        opacity: 1;
+    }
+
+
+/* ===== Responsive ===== */
+@media (max-width: 480px) {
+    .dashboard {
+        min-height: unset;
+        padding-top: .5rem;
+    }
+
+    .logout-button {
+        width: 100%;
+        height: 68px;
+        border-radius: 14px;
+    }
+
+    .tile-card {
+        height: 132px;
+        border-radius: 16px;
+    }
+
+        .tile-card .title {
+            font-size: 1rem;
+        }
+
+    .actions .columns {
+        gap: .75rem;
+    }
+
+    .side-panel {
+        justify-content: center;
+    }
+
+    .programa-title {
+        justify-content: center;
+    }
+}
+
+
+
+
